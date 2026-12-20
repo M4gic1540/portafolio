@@ -2,7 +2,20 @@
 
 Portfolio profesional desarrollado con React, TypeScript y Tailwind CSS v4. Presenta mi experiencia, habilidades técnicas y proyectos realizados.
 
-## 🚀 Stack Tecnológico
+## 🧠 Competencias
+
+| Área | Tecnologías |
+|---|---|
+| Lenguajes | TypeScript, JavaScript, Python, Java, PHP, Kotlin |
+| Frontend | React, Next.js, Redux Toolkit, Tailwind CSS, Vite |
+| Backend | NestJS, Node.js, Express, Django REST Framework, Spring Boot, WordPress |
+| Bases de Datos | PostgreSQL, MySQL, Oracle, Supabase |
+| Arquitectura | Microservicios, API Gateway, BFF, API REST, JWT |
+| Testing & Calidad | Jest, pytest, JUnit, Playwright, SonarQube |
+| DevOps | Git, Docker, GitHub Actions, Jenkins |
+| Metodologías | SCRUM, Trabajo Ágil, Git Flow |
+
+## 🚀 Stack del Portafolio
 
 - **React 19** — Biblioteca UI con componentes funcionales
 - **TypeScript 5.9** — Tipado estático
@@ -46,8 +59,8 @@ pnpm preview
 ## ✨ Características
 
 - Diseño responsive optimizado para móvil, tablet y desktop
-- Tema oscuro con paleta de colores personalizada (índigo/violeta)
-- Animaciones suaves en anillos del avatar
+- Tema oscuro cálido con acento naranja
+- Respeta la preferencia de movimiento reducido
 - Optimización LCP con preload dinámico de imagen
 - Accesibilidad con atributos `aria-label` y semántica HTML
 

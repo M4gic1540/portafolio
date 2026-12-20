@@ -9,6 +9,20 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Mesa de Ayuda CMM',
+    description:
+      'Sistema de tickets de soporte con API Gateway, BFF y microservicios. Clasifica y asigna solicitudes, controla SLA y convierte correos en tickets.',
+    tags: ['NestJS', 'Next.js', 'PostgreSQL', 'Docker', 'Playwright'],
+    status: 'Empresa',
+  },
+  {
+    title: 'Sitio Sistemas CMM',
+    description:
+      'Sitio del área de Sistemas con servicios, procedimientos y buscador. Incluye una encuesta de atención y un panel con indicadores de satisfacción.',
+    tags: ['Next.js', 'Tailwind', 'Django', 'Docker', 'GitHub Actions'],
+    status: 'Empresa',
+  },
+  {
     title: 'Sistema de Gestión Interna',
     description:
       'Desarrollo y mantenimiento de sistema interno para gestión de procesos empresariales. Implementación de módulos de automatización y reportería.',
@@ -18,85 +32,81 @@ const projects: Project[] = [
   {
     title: 'Automatización de Pruebas QA',
     description:
-      'Suite de pruebas funcionales automatizadas para plataforma de telecomunicaciones. Reducción significativa del tiempo de ciclo de testing.',
+      'Suite de pruebas funcionales automatizadas para plataforma de telecomunicaciones.',
     tags: ['QA', 'SCRUM', 'Documentación'],
     status: 'Empresa',
   },
   {
     title: 'Portfolio Personal',
     description:
-      'Este mismo portfolio, construido con React, TypeScript y Vite. Diseño responsive con tema oscuro y Tailwind CSS.',
+      'Este mismo portfolio, construido con React, TypeScript y Vite. Diseño adaptable a móvil y escritorio con Tailwind CSS.',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind'],
     status: 'Personal',
     repo: 'https://github.com/M4gic1540/portafolio',
   },
-    {
+  {
     title: 'E-commerce',
     description:
-      'Tienda online para venta de productos diversos y gestión de inventario. con funcionalidades de carrito, checkout y panel de administración.',
-    tags: ['React', 'NestJS', 'PostgreSQL'],
+      'Tienda online con catálogo, carrito, órdenes y panel de administración. El backend separa cada dominio en microservicios detrás de un API Gateway.',
+    tags: ['React', 'NestJS', 'Supabase', 'PostgreSQL', 'Docker'],
     status: 'Personal',
     repo: 'https://github.com/M4gic1540/E-commerce-Frontend',
-    repob: 'https://github.com/M4gic1540/E-commerce-Backend'
+    repob: 'https://github.com/M4gic1540/E-commerce-Backend',
+  },
+  {
+    title: 'Grupo Cordillera',
+    description:
+      'Plataforma de KPIs con microservicios de autenticación, ingesta de datos y cálculo de indicadores. Incluye pruebas unitarias, de integración y E2E ejecutadas en Jenkins.',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'Jenkins'],
+    status: 'Personal',
+    repo: 'https://github.com/M4gic1540/Frontend-GrupoCordillera',
+    repob: 'https://github.com/M4gic1540/GrupoCordillera',
+  },
+  {
+    title: 'Botón de Pago Webpay',
+    description:
+      'Plugin de WordPress que agrega pagos con Webpay Plus (Transbank) mediante un shortcode, con precios en CLP o USD. Las pruebas y la cobertura se revisan en cada push.',
+    tags: ['PHP', 'WordPress', 'Transbank', 'GitHub Actions'],
+    status: 'Personal',
+    repo: 'https://github.com/M4gic1540/boton-pago-webpay',
+  },
+  {
+    title: 'Ticketera TI',
+    description:
+      'API para gestionar tickets de soporte e inventario, con roles de administrador, técnico y usuario, autenticación JWT y arquitectura en capas.',
+    tags: ['Python', 'Django REST Framework', 'pytest', 'Docker', 'SonarQube'],
+    status: 'Personal',
+    repo: 'https://github.com/M4gic1540/TaskManagerBackend',
   },
 ]
 
+const repoLink = 'inline-flex items-center min-h-11 text-accent font-semibold underline underline-offset-4 hover:text-ink transition-colors'
+
 const Projects = () => {
   return (
-    <section id="projects" className="py-24 bg-bg">
+    <section id="projects" className="py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-extrabold text-center tracking-tight text-slate-100 mb-2">
-          Proyectos
-        </h2>
-        <p className="text-center text-slate-400 mb-14">
-          Algunos de los trabajos en los que he participado
-        </p>
+        <h2 className="text-3xl font-bold tracking-tight mb-10">Proyectos</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        <ul className="grid md:grid-cols-2 gap-x-12">
           {projects.map((project) => (
-            <div
-              key={project.title}
-              className="bg-surface border border-white/8 rounded-xl p-6 flex flex-col gap-3 hover:border-indigo-500/40 hover:shadow-[0_4px_24px_rgba(99,102,241,0.08)] hover:-translate-y-0.5 transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <svg className="w-8 h-8 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                  <path d="M8 10l4-4 4 4M12 6v8" />
-                  <path d="M8 18h8" />
-                </svg>
-                <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                  project.status === 'Personal'
-                    ? 'bg-emerald-500/15 text-emerald-300'
-                    : 'bg-indigo-500/15 text-indigo-300'
-                }`}>
-                  {project.status}
-                </span>
-              </div>
-
-              <h3 className="text-base font-bold text-slate-100">{project.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed flex-1">{project.description}</p>
-
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-medium px-2 py-0.5 rounded-md bg-surface-alt text-slate-400 border border-white/8"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+            <li key={project.title} className="border-t border-line py-8">
+              <h3 className="text-xl font-semibold">{project.title}</h3>
+              <p className="text-sm text-muted mt-1 mb-3">{project.status}</p>
+              <p className="leading-relaxed mb-3">{project.description}</p>
+              <p className="text-sm text-muted">{project.tags.join(', ')}</p>
 
               {(project.repo || project.repob) && (
-                <div className="flex flex-wrap gap-3 mt-auto">
+                <div className="flex flex-wrap gap-x-6 mt-2">
                   {project.repo && (
                     <a
                       href={project.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-indigo-400 text-sm font-semibold hover:opacity-70 transition-opacity"
+                      aria-label={project.repob ? `Código del frontend de ${project.title}` : `Ver código de ${project.title}`}
+                      className={repoLink}
                     >
-                      {project.repob ? 'Frontend →' : 'Ver repositorio →'}
+                      {project.repob ? 'Código del frontend' : 'Ver código'}
                     </a>
                   )}
                   {project.repob && (
@@ -104,21 +114,22 @@ const Projects = () => {
                       href={project.repob}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet-400 text-sm font-semibold hover:opacity-70 transition-opacity"
+                      aria-label={`Código del backend de ${project.title}`}
+                      className={repoLink}
                     >
-                      Backend →
+                      Código del backend
                     </a>
                   )}
                 </div>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p className="text-center text-slate-400 text-sm">
+        <p className="border-t border-line pt-6 text-muted">
           ¿Tienes un proyecto en mente?{' '}
-          <a href="#contact" className="text-indigo-400 font-semibold hover:text-indigo-300 transition-colors">
-            Hablemos →
+          <a href="#contact" className={repoLink}>
+            Hablemos
           </a>
         </p>
       </div>
@@ -127,4 +138,3 @@ const Projects = () => {
 }
 
 export default Projects
-

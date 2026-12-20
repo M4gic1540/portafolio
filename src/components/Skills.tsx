@@ -1,23 +1,35 @@
 const skillGroups = [
   {
-    category: 'Lenguajes & Frameworks',
-    icon: '💻',
-    skills: ['Python', 'Django', 'JavaScript', 'React', 'TypeScript', 'NestJS'],
+    category: 'Lenguajes',
+    skills: ['TypeScript', 'JavaScript', 'Python', 'Java', 'PHP', 'Kotlin'],
+  },
+  {
+    category: 'Frontend',
+    skills: ['React', 'Next.js', 'Redux Toolkit', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    category: 'Backend',
+    skills: ['NestJS', 'Node.js', 'Express', 'Django REST Framework', 'Spring Boot', 'WordPress'],
   },
   {
     category: 'Bases de Datos',
-    icon: '🗄️',
-    skills: ['MySQL', 'Oracle', 'PostgreSQL'],
+    skills: ['PostgreSQL', 'MySQL', 'Oracle', 'Supabase'],
   },
   {
-    category: 'DevOps & Control de Versiones',
-    icon: '⚙️',
-    skills: ['Git', 'Docker'],
+    category: 'Arquitectura',
+    skills: ['Microservicios', 'API Gateway', 'BFF', 'API REST', 'JWT'],
+  },
+  {
+    category: 'Testing & Calidad',
+    skills: ['Jest', 'pytest', 'JUnit', 'Playwright', 'SonarQube'],
+  },
+  {
+    category: 'DevOps',
+    skills: ['Git', 'Docker', 'GitHub Actions', 'Jenkins'],
   },
   {
     category: 'Metodologías',
-    icon: '🔄',
-    skills: ['SCRUM', 'Trabajo Ágil'],
+    skills: ['SCRUM', 'Trabajo Ágil', 'Git Flow'],
   },
 ]
 
@@ -31,58 +43,27 @@ const certifications = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="py-24 bg-surface">
+    <section id="skills" className="py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-extrabold text-center tracking-tight text-slate-100 mb-2">
-          Habilidades Técnicas
-        </h2>
-        <p className="text-center text-slate-400 mb-14">Tecnologías y herramientas que utilizo</p>
+        <h2 className="text-3xl font-bold tracking-tight mb-10">Habilidades técnicas</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <dl>
           {skillGroups.map((group) => (
-            <div
-              key={group.category}
-              className="bg-bg border border-white/8 rounded-xl p-6 hover:border-indigo-500/40 hover:-translate-y-0.5 transition-all"
-            >
-              <div className="text-3xl mb-3">{group.icon}</div>
-              <h3 className="text-sm font-bold text-slate-200 mb-3">{group.category}</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-xs font-medium px-2 py-0.5 rounded-md bg-surface-alt text-slate-400 border border-white/8"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+            <div key={group.category} className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 border-t border-line py-4">
+              <dt className="text-muted">{group.category}</dt>
+              <dd className="text-lg">{group.skills.join(', ')}</dd>
             </div>
           ))}
-        </div>
-
-        <div>
-          <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-5">
-            Certificaciones
-          </h3>
-          <div className="flex justify-center flex-wrap gap-4">
-            {certifications.map((cert) => (
-              <div
-                key={cert.name}
-                className="flex items-center gap-4 bg-bg border border-white/8 rounded-xl px-6 py-4"
-              >
-                <span className="text-3xl">🏆</span>
-                <div>
-                  <p className="font-bold text-sm text-slate-100">{cert.name}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{cert.issuer} · {cert.year}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+          {certifications.map((cert) => (
+            <div key={cert.name} className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 border-t border-line py-4">
+              <dt className="text-muted">Certificación</dt>
+              <dd className="text-lg">{cert.name}, {cert.issuer} ({cert.year})</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
 }
 
 export default Skills
-
