@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Informes locales de unslop-anything
+.unslop-anything/

@@ -1,45 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg:           #0a0a12;
-  --color-surface:      #10101e;
-  --color-surface-alt:  #1a1a2e;
-  --color-accent:       #6366f1;
-  --color-accent-2:     #8b5cf6;
-  --color-accent-light: #a5b4fc;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-bg:      #15120f;
+  --color-line:    #3a332b;
+  --color-ink:     #f3eee8;
+  --color-muted:   #b8aea2;
+  --color-accent:  #f5991c;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
+/* En la capa base para que las utilidades de Tailwind (mb-*, etc.) tengan prioridad */
+@layer base {
+  html {
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
 }
 
-body {
-  background-color: var(--color-bg);
-  color: theme(colors.slate.200);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, h4 {
-  margin: 0;
-  line-height: 1.2;
-}
-
-p { margin: 0; }
-
-a { text-decoration: none; }
-
-@keyframes spin-ring {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-.animate-spin-ring-slow {
-  animation: spin-ring 12s linear infinite;
-}
-
-.animate-spin-ring-slower {
-  animation: spin-ring 20s linear infinite reverse;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

@@ -1,10 +1,37 @@
 const experiences = [
   {
+    company: 'Centro de Modelamiento Matemático (CMM), Universidad de Chile',
+    role: 'Área de Sistemas',
+    period: 'Actualidad',
+    location: 'Santiago, Chile',
+    current: true,
+    items: [
+      'Desarrollo de una mesa de ayuda con microservicios en NestJS y cliente web en Next.js, con SLA, asignación automática y creación de tickets por correo.',
+      'Creación del sitio del área de Sistemas, con encuesta de atención y panel de indicadores en Django.',
+      'Desarrollo de un plugin de WordPress para recibir y administrar postulaciones laborales.',
+      'Desarrollo de una propuesta de rediseño bilingüe del sitio del centro con Next.js y Payload CMS.',
+      'Automatización de pruebas y despliegues con GitHub Actions y Docker.',
+    ],
+  },
+  {
+    company: 'Independiente',
+    role: 'Desarrollador Full Stack',
+    period: 'Mayo 2024 – Actualidad',
+    location: 'Santiago, Chile',
+    current: true,
+    items: [
+      'Desarrollo de aplicaciones web con React, Next.js y TypeScript.',
+      'Construcción de APIs y microservicios con NestJS, Django REST Framework y Spring Boot.',
+      'Desarrollo de plugins de WordPress en PHP, incluida la integración de pagos con Webpay Plus.',
+      'Pruebas automatizadas, contenedores Docker e integración continua con GitHub Actions y Jenkins.',
+    ],
+  },
+  {
     company: 'Allware',
     role: 'Analista de Sistemas',
     period: 'Febrero 2023 – Febrero 2024',
     location: 'Santiago, Chile',
-    current: true,
+    current: false,
     items: [
       'Mantenimiento y desarrollo de sistemas internos.',
       'Análisis funcional de requerimientos empresariales.',
@@ -36,69 +63,40 @@ const education = {
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-24 bg-bg">
+    <section id="experience" className="py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-extrabold text-center tracking-tight text-slate-100 mb-2">
-          Experiencia Profesional
-        </h2>
-        <p className="text-center text-slate-400 mb-14">Mi trayectoria en el mundo TI</p>
+        <h2 className="text-3xl font-bold tracking-tight mb-10">Experiencia profesional</h2>
 
-        <div className="relative max-w-3xl mx-auto flex flex-col gap-6">
-          {/* Vertical line */}
-          <div className="absolute left-2.75 top-4 bottom-4 w-px bg-white/8" />
-
+        <ol>
           {experiences.map((exp) => (
-            <div key={exp.company} className="grid grid-cols-[24px_1fr] gap-6 items-start">
-              <div className="flex justify-center pt-4.5">
-                <span className={`w-3 h-3 rounded-full border-2 border-bg relative z-10 shrink-0 ${
-                  exp.current
-                    ? 'bg-indigo-500 shadow-[0_0_0_4px_rgba(99,102,241,0.2)]'
-                    : 'bg-white/20'
-                }`} />
+            <li key={exp.company} className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-3 border-t border-line py-8">
+              <div className="text-sm">
+                <p className={exp.current ? 'text-accent font-semibold' : 'text-muted'}>{exp.period}</p>
+                <p className="text-muted mt-1">{exp.location}</p>
               </div>
-              <div className="bg-surface border border-white/8 rounded-xl p-6 hover:border-indigo-500/40 hover:shadow-[0_4px_24px_rgba(99,102,241,0.08)] transition-all">
-                <div className="flex flex-wrap justify-between items-start gap-4 mb-4">
-                  <div>
-                    <h3 className="text-base font-bold text-slate-100 mb-1">{exp.role}</h3>
-                    <p className="text-indigo-400 font-semibold text-sm">{exp.company}</p>
-                  </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 whitespace-nowrap">
-                      {exp.period}
-                    </span>
-                    <span className="text-xs text-white-500">{exp.location}</span>
-                  </div>
-                </div>
-                <ul className="list-disc pl-5 text-white-400 text-sm leading-relaxed space-y-1">
+              <div>
+                <h3 className="text-xl font-semibold">{exp.role}</h3>
+                <p className="text-muted mt-1 mb-4">{exp.company}</p>
+                <ul className="list-disc pl-5 leading-relaxed space-y-1.5 max-w-2xl marker:text-muted">
                   {exp.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
-            </div>
+            </li>
           ))}
+        </ol>
 
-          {/* Education */}
-          <div className="grid grid-cols-[24px_1fr] gap-6 items-start">
-            <div className="flex justify-center pt-4.5">
-              <span className="w-3 h-3 rounded-full border-2 border-bg bg-violet-500 relative z-10 shrink-0" />
-            </div>
-            <div className="bg-surface-alt border border-white/8 rounded-xl p-6 hover:border-violet-500/40 transition-all">
-              <div className="flex flex-wrap justify-between items-start gap-4">
-                <div>
-                  <h3 className="text-base font-bold text-slate-100 mb-1">{education.degree}</h3>
-                  <p className="text-violet-400 font-semibold text-sm">{education.institution}</p>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 whitespace-nowrap">
-                    {education.period}
-                  </span>
-                  <span className="text-xs text-slate-500">{education.location}</span>
-                </div>
-              </div>
-            </div>
+        <h2 className="text-3xl font-bold tracking-tight mt-12 mb-10">Educación</h2>
+        <div className="grid md:grid-cols-[13rem_1fr] gap-x-8 gap-y-3 border-t border-line pt-8">
+          <div className="text-sm">
+            <p className="text-accent font-semibold">{education.period}</p>
+            <p className="text-muted mt-1">{education.location}</p>
           </div>
-
+          <div>
+            <h3 className="text-xl font-semibold">{education.degree}</h3>
+            <p className="text-muted mt-1">{education.institution}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -106,4 +104,3 @@ const Experience = () => {
 }
 
 export default Experience
-
